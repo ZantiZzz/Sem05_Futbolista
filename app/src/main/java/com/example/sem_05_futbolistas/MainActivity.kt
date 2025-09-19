@@ -35,7 +35,25 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val futbolistas = mutableStateListOf<Futbolista>()
+        val listaFutbolistas = listOf(
+            Futbolista("Lionel Messi", "Inter Miami", "Argentina"),
+            Futbolista("Cristiano Ronaldo", "Al Nassr", "Portugal"),
+            Futbolista("Kylian Mbappé", "Real Madrid", "Francia"),
+            Futbolista("Erling Haaland", "Manchester City", "Noruega"),
+            Futbolista("Kevin De Bruyne", "Manchester City", "Bélgica"),
+            Futbolista("Neymar Jr", "Al Hilal", "Brasil"),
+            Futbolista("Luka Modrić", "Real Madrid", "Croacia"),
+            Futbolista("Virgil van Dijk", "Liverpool", "Países Bajos"),
+            Futbolista("Robert Lewandowski", "Barcelona", "Polonia"),
+            Futbolista("Mohamed Salah", "Liverpool", "Egipto")
+        )
 
+        val db = FirebaseFirestore.getInstance()
+        val coleccion = db.collection("futbolistas")
+
+        for (jugador in listaFutbolistas) {
+            coleccion.add(jugador)
+        }
         // Escuchar cambios en la colección
         db.collection("futbolistas")
             .addSnapshotListener { snapshots, e ->
